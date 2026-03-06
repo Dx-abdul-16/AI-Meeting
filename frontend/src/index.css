@@ -1,0 +1,162 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-soft: #edf3f1;
+  --ink: #0f2a24;
+  --brand: #0f8f6d;
+  --brand-dark: #0b5f49;
+  font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  color: var(--ink);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(50rem 20rem at 10% -10%, rgba(15, 143, 109, 0.2), transparent 60%),
+    radial-gradient(40rem 18rem at 100% 0%, rgba(14, 116, 144, 0.18), transparent 60%),
+    var(--bg-soft);
+  overflow-x: hidden;
+  position: relative;
+}
+
+#root {
+  min-height: 100vh;
+  position: relative;
+  isolation: isolate;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  border-radius: 9999px;
+  filter: blur(50px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+body::before {
+  width: 28rem;
+  height: 28rem;
+  left: -6rem;
+  top: 4rem;
+  background: rgba(20, 184, 166, 0.2);
+  animation: driftA 10s ease-in-out infinite alternate;
+}
+
+body::after {
+  width: 24rem;
+  height: 24rem;
+  right: -5rem;
+  top: 12rem;
+  background: rgba(14, 165, 233, 0.2);
+  animation: driftB 12s ease-in-out infinite alternate;
+}
+
+.app-surface {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+.glass-card {
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 12px 28px rgba(2, 6, 23, 0.08);
+}
+
+.accent-title {
+  letter-spacing: -0.02em;
+}
+
+.panel {
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.94), rgba(248, 250, 252, 0.78));
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
+  border-radius: 1.1rem;
+}
+
+.panel-soft {
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(255, 255, 255, 0.82);
+  border-radius: 1rem;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, #0f8f6d, #0c6a73);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(15, 143, 109, 0.28);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 10px 24px rgba(15, 143, 109, 0.34);
+}
+
+.pill-nav {
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 20px rgba(2, 6, 23, 0.08);
+}
+
+.hero-ribbon {
+  background:
+    radial-gradient(45rem 14rem at -10% -20%, rgba(255, 255, 255, 0.26), transparent 60%),
+    linear-gradient(110deg, #032e25 0%, #0d765c 45%, #0b8a90 100%);
+}
+
+.float-in {
+  animation: floatIn 0.6s ease both;
+}
+
+.stagger-grid > * {
+  animation: riseIn 0.5s ease both;
+}
+
+.stagger-grid > *:nth-child(1) { animation-delay: 0.04s; }
+.stagger-grid > *:nth-child(2) { animation-delay: 0.08s; }
+.stagger-grid > *:nth-child(3) { animation-delay: 0.12s; }
+.stagger-grid > *:nth-child(4) { animation-delay: 0.16s; }
+.stagger-grid > *:nth-child(5) { animation-delay: 0.2s; }
+.stagger-grid > *:nth-child(6) { animation-delay: 0.24s; }
+.stagger-grid > *:nth-child(7) { animation-delay: 0.28s; }
+.stagger-grid > *:nth-child(8) { animation-delay: 0.32s; }
+
+@keyframes floatIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes driftA {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(28px, -18px, 0); }
+}
+
+@keyframes driftB {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-30px, 20px, 0); }
+}
+
+input,
+select,
+textarea {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(148, 163, 184, 0.4);
+}
+
+button {
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}

@@ -1,0 +1,47 @@
+version: "3.9"
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: meeting-intelligence-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: meeting_intelligence
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/1-schema.sql
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/2-seed.sql
+
+  ai-service:
+    build:
+      context: ./backend-python
+      dockerfile: Dockerfile
+    container_name: meeting-intelligence-ai
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OPENAI_MODEL: gpt-4.1-mini
+    ports:
+      - "8000:8000"
+
+  java-api:
+    build:
+      context: ./backend-java
+      dockerfile: Dockerfile
+    container_name: meeting-intelligence-api
+    depends_on:
+      - mysql
+      - ai-service
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: meeting-intelligence-frontend
+    depends_on:
+      - java-api
+    ports:
+      - "5173:5173"

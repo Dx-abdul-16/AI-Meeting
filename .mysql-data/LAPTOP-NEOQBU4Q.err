@@ -1,0 +1,26 @@
+2026-03-05T16:10:30.956839Z 0 [System] [MY-015017] [Server] MySQL Server Initialization - start.
+2026-03-05T16:10:30.976665Z 0 [System] [MY-013169] [Server] C:\Program Files\MySQL\MySQL Server 8.4\bin\mysqld.exe (mysqld 8.4.8) initializing of server in progress as process 9052
+2026-03-05T16:10:31.116079Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-03-05T16:10:31.901088Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2026-03-05T16:10:36.422534Z 6 [Warning] [MY-010453] [Server] root@localhost is created with an empty password ! Please consider switching off the --initialize-insecure option.
+2026-03-05T16:10:39.777287Z 0 [System] [MY-015018] [Server] MySQL Server Initialization - end.
+2026-03-05T16:11:11.783823Z 0 [System] [MY-015015] [Server] MySQL Server - start.
+2026-03-05T16:11:11.923373Z 0 [System] [MY-010116] [Server] C:\Program Files\MySQL\MySQL Server 8.4\bin\mysqld.exe (mysqld 8.4.8) starting as process 24988
+2026-03-05T16:11:11.968119Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-03-05T16:11:12.181483Z 1 [ERROR] [MY-013039] [InnoDB] Can't create UNDO tablespace innodb_undo_001  since '.\undo_001' already exists.
+2026-03-05T16:11:12.182087Z 1 [ERROR] [MY-012930] [InnoDB] Plugin initialization aborted with error Generic error.
+2026-03-05T16:11:12.228615Z 1 [ERROR] [MY-010334] [Server] Failed to initialize DD Storage Engine
+2026-03-05T16:11:12.230112Z 0 [ERROR] [MY-010020] [Server] Data Dictionary initialization failed.
+2026-03-05T16:11:12.230615Z 0 [ERROR] [MY-010119] [Server] Aborting
+2026-03-05T16:11:12.232369Z 0 [System] [MY-010910] [Server] C:\Program Files\MySQL\MySQL Server 8.4\bin\mysqld.exe: Shutdown complete (mysqld 8.4.8)  MySQL Community Server - GPL.
+2026-03-05T16:11:12.233083Z 0 [System] [MY-015016] [Server] MySQL Server - end.
+2026-03-05T16:14:23.765617Z 0 [System] [MY-015015] [Server] MySQL Server - start.
+2026-03-05T16:14:24.003165Z 0 [System] [MY-010116] [Server] C:\Program Files\MySQL\MySQL Server 8.4\bin\mysqld.exe (mysqld 8.4.8) starting as process 35920
+2026-03-05T16:14:24.062168Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-03-05T16:14:24.065737Z 1 [ERROR] [MY-012271] [InnoDB] The innodb_system data file 'ibdata1' must be writable
+2026-03-05T16:14:24.066867Z 1 [ERROR] [MY-012278] [InnoDB] The innodb_system data file 'ibdata1' must be writable
+2026-03-05T16:14:24.067991Z 1 [ERROR] [MY-010334] [Server] Failed to initialize DD Storage Engine
+2026-03-05T16:14:24.069634Z 0 [ERROR] [MY-010020] [Server] Data Dictionary initialization failed.
+2026-03-05T16:14:24.070966Z 0 [ERROR] [MY-010119] [Server] Aborting
+2026-03-05T16:14:24.074600Z 0 [System] [MY-010910] [Server] C:\Program Files\MySQL\MySQL Server 8.4\bin\mysqld.exe: Shutdown complete (mysqld 8.4.8)  MySQL Community Server - GPL.
+2026-03-05T16:14:24.076554Z 0 [System] [MY-015016] [Server] MySQL Server - end.
